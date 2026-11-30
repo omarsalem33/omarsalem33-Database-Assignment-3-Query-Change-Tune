@@ -152,3 +152,33 @@ WHERE Location <> 'Hell A';
 SELECT * 
 FROM [finance].[Invoices]
 
+
+
+-- 5.20
+SELECT
+    Id,
+    FirstName,
+    Email,
+    CreatedAtUtc
+FROM [identity].[Users]
+ORDER BY CreatedAtUtc DESC, UserId DESC
+OFFSET 40 ROWS FETCH NEXT 20 ROWS ONLY;
+
+--5.21
+SELECT TOP(50) *
+FROM [operations].[AuditLogs]
+WHERE Id > @LastId
+ORDER BY Id ASC;
+
+
+--5.22
+SELECT TOP (10)
+    Id,
+    InvoiceId,
+    amount,
+    PaidAtUtc
+FROM [finance].[Payments]
+ORDER BY PaidAtUtc DESC, Id DESC;
+
+
+--5.23
