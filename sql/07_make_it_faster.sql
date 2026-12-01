@@ -19,7 +19,83 @@ WHERE
 
 
 	--7.2
+--SELECT Id, InvoiceId, Amount
+--FROM finance.Payments
+--WHERE DATEDIFF(DAY, PaidAtUtc,
+--SYSUTCDATETIME()) <= 30;
+
+
 SELECT Id, InvoiceId, Amount
 FROM finance.Payments
-WHERE DATEDIFF(DAY, PaidAtUtc,
-	  SYSUTCDATETIME()) <= 30;
+WHERE PaidAtUtc >= DATEADD(DAY, -30, SYSUTCDATETIME());
+
+
+-- 7.3
+SELECT Id,FirstName,LastName
+FROM [identity].Users
+WHERE LastName LIKE N'Abd%';
+
+
+-- 7.4
+--SELECT *
+--FROM operations.AuditLogs
+--WHERE Id + 1 = 50001;
+
+SELECT *
+FROM operations.AuditLogs
+WHERE Id  = 50000;
+
+
+-- 7.5
+SELECT Id, TotalAmount, PaidAmount
+FROM finance.Invoices
+WHERE InvoiceNumber
+= N'LAB-INV-2026-000001';
+
+SELECT Id, TotalAmount, PaidAmount
+FROM finance.Invoices
+WHERE InvoiceNumber
+= 'LAB-INV-2026-000001';
+
+--7.6
+
+DECLARE @Email NVARCHAR(320) = N'...';
+SELECT Id, FirstName, LastName
+FROM [identity].Users
+WHERE Email = @Email;
+
+-- 7.7
+DECLARE @LastName NVARCHAR(100) = N'Hassan';
+DECLARE @Sql NVARCHAR(MAX) = N'SELECT Id, FirstName, Email FROM [identity].Users';
+
+IF @LastName IS NOT NULL
+BEGIN
+    SET @Sql += N' WHERE LastName = @pLastName';
+    EXEC sp_executesql @Sql, N'@pLastName NVARCHAR(100)', @pLastName = @LastName;
+END
+ELSE
+BEGIN
+    EXEC sp_executesql @Sql;
+END
+
+-- 7.8
+
+
+--leo.alexander.005@faculty.northbridge.edu
+
+SELECT Id,FirstName, LastName
+FROM [identity].Users
+WHERE TRIM(Email) = N'leo.alexander.005@faculty.northbridge.edu'
+
+DECLARE @Email2 NVARCHAR(320) = TRIM(N'  leo.alexander.005@faculty.northbridge.edu  ');
+
+SELECT Id, FirstName, LastName
+FROM [identity].Users
+WHERE Email = @Email2;
+
+
+
+
+
+
+
