@@ -169,12 +169,7 @@ SELECT
 	CAST(ISNULL((PaidAmount * 100) / NULLIF(TotalAmount,0),0) AS DECIMAL(5,1)) AS PercentagePaid
 FROM [finance].[Invoices]
 WHERE TotalAmount - PaidAmount > 0
-
-
-
-
-
-
+ORDER BY AmountOwed DESC;
 
 
 
@@ -206,3 +201,30 @@ ORDER BY PaidAtUtc DESC, Id DESC;
 
 
 --5.23
+
+SELECT *FROM [content].[Lessons]
+
+
+SELECT TOP(10)
+	UPPER(TRIM(Title)) AS LessonTitle,
+    LEN(TRIM(Title)) AS TitleLength,
+	CASE 
+		WHEN EstimatedMinutes IS NULL THEN 'Not Set' 
+		WHEN EstimatedMinutes <= 15 THEN 'Quick' 
+		WHEN EstimatedMinutes <= 45 THEN 'Standard'
+		ELSE 'Long'
+	END AS LessonCategory
+FROM [content].[Lessons]
+WHERE IsPublished = 1 AND LEN(TRIM(Title)) > 40
+GROUP BY
+    UPPER(TRIM(Title)),
+    LEN(TRIM(Title)),
+    CASE
+        WHEN EstimatedMinutes IS NULL THEN 'Not Set'
+        WHEN EstimatedMinutes <= 15 THEN 'Quick'
+        WHEN EstimatedMinutes <= 45 THEN 'Standard'
+        ELSE 'Long'
+    END
+ORDER BY TitleLength DESC
+
+
