@@ -228,3 +228,24 @@ GROUP BY
 ORDER BY TitleLength DESC
 
 
+-- 5.24
+SELECT TOP(12)
+	CONVERT(VARCHAR(7) , DueAtUtc, 120) AS DueMonth,
+	CurrencyCode,
+	CASE
+		WHEN  PaidAmount = 0 THEN 'Not Paid'
+		ELSE 'Partially Paid'
+	END AS PaymentState,
+	SUM(TotalAmount - PaidAmount) AS TotalAmountOwed
+FROM [finance].[Invoices]
+WHERE
+	DueAtUtc < CAST(GETDATE() AS DATE)
+	AND PaidAmount < TotalAmount
+GROUP BY
+    CONVERT(VARCHAR(7), DueAtUtc, 120),
+    CurrencyCode,
+    CASE
+        WHEN PaidAmount = 0 THEN 'Not Paid'
+        ELSE 'Partially Paid'
+    END
+ORDER BY DueMonth DESC
