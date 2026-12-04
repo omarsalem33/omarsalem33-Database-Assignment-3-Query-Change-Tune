@@ -1,10 +1,11 @@
--- 11.1
-UPDATE c
-SET c.PassingScore = 65
-FROM academic.Courses AS c
-INNER JOIN academic.Departments AS d
-    ON c.DepartmentId = d.Id
-WHERE d.Code = 'DSAI';
+-- 11.1 The Academic Director raises the pass mark of every DSAI course to 65.
+UPDATE academic.Courses
+SET PassingScore = 65
+WHERE DepartmentId IN(
+    SELECT Id
+    FROM academic.Departments
+    WHERE Code ='DSAI'
+)
 
 SELECT TOP(20) *
 FROM academic.Courses
