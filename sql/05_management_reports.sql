@@ -13,10 +13,9 @@ ORDER BY
 -- they ask.
 
 SELECT TOP(5) *
-FROM [identity].[Users] as u
-JOIN [identity].[StudentProfiles] as s
-ON s.Id = u.Id
+FROM [identity].[Users] 
 ORDER BY NEWID();
+
 
 --5.3 - Some emails were imported with spaces at the start or the end, and those users cannot log in. Find them. Be careful:
 --the obvious solution misses some of them
@@ -43,9 +42,15 @@ OR  CHARINDEX('.', Email, CHARINDEX('@', Email) + 1) = 0;
 
 
 --5.6 IT wants the list of email providers our users use, each one once, alphabetically.
-SELECT DISTINCT Email 
+--SELECT DISTINCT Email 
+--FROM [identity].[Users]
+--ORDER BY Email;
+
+SELECT DISTINCT 
+	LOWER(SUBSTRING(Email, CHARINDEX('@',Email) +1 , LEN(Email))) AS EmailProvider
 FROM [identity].[Users]
-ORDER BY Email;
+WHERE CHARINDEX('@', Email) > 0
+ORDER BY EmailProvider
 
 -- 5.7 Show all users ordered by their last login, most recent first. Users who have never logged in must come at the very
 -- end, not at the top.
