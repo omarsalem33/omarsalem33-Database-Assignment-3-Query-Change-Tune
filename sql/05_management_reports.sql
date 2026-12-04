@@ -91,7 +91,7 @@ WHERE DATENAME(WEEKDAY, SessionDate) = 'Friday';
 SELECT PhoneNumber
 FROM [identity].[Users]
 WHERE
-PhoneNumber IS NOT NULL AND LEN(PhoneNumber) = 13 AND
+PhoneNumber IS NOT NULL AND LEN(PhoneNumber) = 13 AND -- check phone number len 
 	PhoneNumber LIKE '+2010%' 
 OR  PhoneNumber LIKE '+2012%'
 OR  PhoneNumber LIKE '+2011%'
