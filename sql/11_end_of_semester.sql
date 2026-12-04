@@ -32,18 +32,24 @@ WHERE e.FinalScore IS NOT NULL
 
 -- 11.3
 
+--DELETE ur
+--FROM [identity].UserRoles AS ur
+--INNER JOIN [identity].Roles AS r
+--    ON ur.RoleId = r.Id
+--WHERE r.Name = N'Teaching Assistant';
+
+--DELETE FROM [identity].Roles
+--WHERE Name = N'Teaching Assistant';
+
+--SELECT * FROM [identity].Roles;
 
 
-DELETE ur
-FROM [identity].UserRoles AS ur
-INNER JOIN [identity].Roles AS r
-    ON ur.RoleId = r.Id
-WHERE r.Name = N'Teaching Assistant';
-
-DELETE FROM [identity].Roles
-WHERE Name = N'Teaching Assistant';
-
-SELECT * FROM [identity].Roles;
+DELETE FROM [identity].UserRoles
+WHERE Id IN(
+    SELECT Id
+    FROM [identity].Roles
+    WHERE Name = N'Teaching Assistant'
+)
 
 
 -- 11.4
