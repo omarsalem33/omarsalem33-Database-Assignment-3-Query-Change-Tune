@@ -154,8 +154,27 @@ FROM[delivery].[Sections]
 WHERE Location <> 'Hell A';
 
 -- 5.19
-SELECT * 
+SELECT 
+	Id,
+	TotalAmount, PaidAmount, 
+	(TotalAmount - PaidAmount) AS AmountOwed,
+	CASE 
+		WHEN PaidAmount = 0 THEN 'Not Paid'
+		ELSE 'Partially Paid'
+	END AS PaymentStatus, 
+	CASE 
+		WHEN DueAtUtc < CAST(GETDATE() AS DATE) THEN 'Overdue'
+		ELSE 'Not Overdue'
+	END AS OverdueStauts,
+	CAST(ISNULL((PaidAmount * 100) / NULLIF(TotalAmount,0),0) AS DECIMAL(5,1)) AS PercentagePaid
 FROM [finance].[Invoices]
+WHERE TotalAmount - PaidAmount > 0
+
+
+
+
+
+
 
 
 
